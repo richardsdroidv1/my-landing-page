@@ -249,6 +249,7 @@ export default function App() {
   const [lockedSent, setLockedSent] = useState<boolean>(false);
   const [copiedLocked, setCopiedLocked] = useState<boolean>(false);
   const [submitStatus, setSubmitStatus] = useState<string>("");
+  const [submitting, setSubmitting] = useState<boolean>(false);
 
   const visibleQuestions = useMemo(
     () => QUESTIONS.filter((q: QuestionDef) => !q.showWhen || q.showWhen(answers)),
@@ -291,6 +292,8 @@ export default function App() {
     setOwnCheckupCompleted(false);
     setLockedSent(false);
     setSubmitStatus("");
+    setSubmitError("");
+    setSubmitting(false);
     setActiveProfileLabel(p.label);
     setResultTab("overview");
     setScreen("results");
@@ -301,6 +304,8 @@ export default function App() {
     setOwnCheckupCompleted(false);
     setLockedSent(false);
     setSubmitStatus("");
+    setSubmitError("");
+    setSubmitting(false);
     setActiveProfileLabel("");
     setQIndex(0);
     setScreen("quiz");
@@ -911,7 +916,7 @@ export default function App() {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
   }
   async function sendLockedSubmission() {
-    if (!submissionUnlocked) return;
+    if (!submissionUnlocked || submitting || lockedSent) return;
     if (!isValidEmail(submitEmail)) {
       setSubmitError("Please enter a valid email address so you can be CC'd on your copy.");
       return;
@@ -925,6 +930,7 @@ export default function App() {
       );
       return;
     }
+    setSubmitting(true);
     try {
       const res = await fetch(SUBMIT_ENDPOINT, {
         method: "POST",
@@ -934,7 +940,6 @@ export default function App() {
           questionsForRichard: questionsForRichard.trim(),
           lockedSummary: lockedSummaryText,
           score: report.score,
-          destinationEmail: CONTACT_EMAIL,
         }),
       });
       if (!res.ok) {
@@ -944,6 +949,8 @@ export default function App() {
       setSubmitStatus("");
     } catch {
       setSubmitError("The checkup could not be submitted just now. Nothing was sent. Please try again later, or copy the read-only summary.");
+    } finally {
+      setSubmitting(false);
     }
   }
   function copyLockedSummary() {
@@ -1529,8 +1536,8 @@ export default function App() {
               )}
             </Callout>
           ) : lockedSent ? (
-            <Callout lead="Locked checkup submitted" tone="success">
-              Your completed checkup was submitted to Richard at <strong>{CONTACT_EMAIL}</strong>, with a CC to{" "}
+            <Callout lead="Sent to richard@lifetimepurpose.ca with a copy to your email" tone="success">
+              Your completed checkup was sent to Richard at <strong>{CONTACT_EMAIL}</strong>, with a copy to{" "}
               <strong>{submitEmail.trim()}</strong>. Because it is generated from your locked answers, the survey responses can't be edited in transit.
               {questionsForRichard.trim() && (
                 <div style={{ marginTop: 8 }}>
@@ -1641,7 +1648,12 @@ export default function App() {
                 </div>
               )}
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginTop: 12 }}>
-                <Button label="Send Locked Checkup & Questions to Richard" variant="primary" onClick={sendLockedSubmission} />
+                <Button
+                  label={submitting ? "Sending…" : "Send Locked Checkup & Questions to Richard"}
+                  variant="primary"
+                  onClick={sendLockedSubmission}
+                  disabled={submitting}
+                />
                 <Button label={copiedLocked ? "✓ Read-Only Summary Copied!" : "Copy Read-Only Summary"} variant="quiet" onClick={copyLockedSummary} />
               </div>
             </Fragment>
