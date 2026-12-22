@@ -1,0 +1,4 @@
+node_modules/
+checkup-app/node_modules/
+checkup-app/dist/
+.DS_Store
