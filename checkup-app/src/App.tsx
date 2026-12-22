@@ -1,4 +1,11 @@
 import { Fragment, useEffect, useMemo, useState, type ChangeEvent, type CSSProperties, type ReactNode } from "react";
+import {
+  trackCheckupComplete,
+  trackCheckupQuestionStep,
+  trackCheckupStart,
+  trackLockedSummarySent,
+  trackOnePagerPrint,
+} from "./analytics";
 import { CONTACT_EMAIL, SUBMIT_ENDPOINT } from "./config";
 import {
   FRANCHISE_OPTIONS,
@@ -309,6 +316,7 @@ export default function App() {
     setActiveProfileLabel("");
     setQIndex(0);
     setScreen("quiz");
+    trackCheckupStart();
   }
 
   function copySummary() {
@@ -336,6 +344,9 @@ export default function App() {
   }
 
   function triggerPrint() {
+    if (resultTab === "sheets") {
+      trackOnePagerPrint(printAllSheets ? "all" : sheetTab);
+    }
     try {
       if (typeof window !== "undefined" && window.print) {
         window.print();
@@ -760,8 +771,14 @@ export default function App() {
               label={isLast ? "Skip & See My Results →" : "Next →"}
               variant="primary"
               onClick={() => {
+                if (!activeProfileLabel) {
+                  trackCheckupQuestionStep(currentQ.id, safeIndex + 1);
+                }
                 if (isLast) {
                   setOwnCheckupCompleted(true);
+                  if (!activeProfileLabel) {
+                    trackCheckupComplete();
+                  }
                   setScreen("results");
                 }
                 else setQIndex(safeIndex + 1);
@@ -947,6 +964,7 @@ export default function App() {
       }
       setLockedSent(true);
       setSubmitStatus("");
+      trackLockedSummarySent();
     } catch {
       setSubmitError("The checkup could not be submitted just now. Nothing was sent. Please try again later, or copy the read-only summary.");
     } finally {
