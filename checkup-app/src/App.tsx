@@ -366,7 +366,7 @@ export default function App() {
     return (
       <Page
         title="Lifetime Purpose — Canadian Financial Health Check"
-        summary="A neutral, evidence-based 52-question Canadian checkup covering life goals, fees, tax wrappers, corporations, drawdown, insurance, and estate readiness — ending with a printable Action Kit."
+        summary="A neutral, evidence-based Canadian checkup that skips what doesn't apply to you, covering life goals, fees, tax wrappers, corporations, drawdown, insurance, and estate readiness — ending with a printable Action Kit."
         width="column"
       >
         <Section heading="What You Get in ~10 Minutes">
@@ -379,11 +379,11 @@ export default function App() {
               "Approximate After-Tax Savings Target & Projected Age-90 Legacy Range — explaining why TFSA, RRSP, Non-Reg, and HoldCo dollars aren't equal",
               "Top 3 Highest-Impact Moves Today + Transparent Lifetime Dollar-Cost Estimates showing the exact formula behind every number",
               "4 Printable 'Go-To' Meeting Question Sheets — one clean page each for your Spouse, Accountant (CPA), Certified Financial Planner (CFP®), and Estate/Corporate Lawyer",
-              "1–2 High-Impact Primary Research Papers & Canadian Guides Matched to Your Answers + Verified Canadian Advice-Only Planners & Transparent AUM Providers (including PWL Capital)",
+              "1–2 High-Impact Primary Research Papers & Canadian Guides Matched to Your Answers + Verified Canadian Advice-Only Planners & Transparent AUM Providers",
             ]}
           />
           <div style={{ marginTop: 18, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-            <Button label="Start 52-Question Checkup →" variant="primary" onClick={startFresh} />
+            <Button label="Start Checkup →" variant="primary" onClick={startFresh} />
             <a
               href="../"
               style={{ fontSize: 13, color: theme.text.accent, textDecoration: "underline", marginLeft: 6 }}
