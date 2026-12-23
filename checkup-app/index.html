@@ -23,9 +23,39 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("ltp_disclaimer_ack") === "1") {
+            document.documentElement.classList.add("ltp-disclaimer-acked");
+            return;
+          }
+        } catch (err) {}
+        document.documentElement.classList.add("ltp-disclaimer-open");
+      })();
+    </script>
+    <link rel="stylesheet" href="./disclaimer.css" />
   </head>
   <body>
+    <div id="ltp-disclaimer" class="ltp-disclaimer" role="dialog" aria-modal="true" aria-labelledby="ltp-disclaimer-title">
+      <div class="ltp-disclaimer-panel">
+        <div class="ltp-disclaimer-scroll">
+          <h2 id="ltp-disclaimer-title">Before You Continue — Important Disclaimer</h2>
+          <ul>
+            <li><strong>Informational, educational, and discussion purposes only:</strong> This website, the Financial Health Checkup, any printout, and any follow-up email are strictly for general informational, educational, and discussion purposes only. Do not treat anything here as personalized financial, investment, tax, accounting, insurance, or legal advice — and do not act on it as such.</li>
+            <li><strong>Not a licensed professional, and no client relationship:</strong> Richard / Lifetime Purpose is not a licensed financial advisor, portfolio manager, investment dealer, CPA, insurance broker, or lawyer. No advisory, fiduciary, or client relationship is created by using this site.</li>
+            <li><strong>Consult your own licensed Canadian professionals:</strong> Do not make any financial, tax, corporate, insurance, or estate decision based on this site or its rough illustrative estimates without first consulting your own qualified, licensed Canadian professionals (such as a CPA, advice-only CFP®, or lawyer) who know your full situation.</li>
+            <li><strong>Independent site:</strong> Lifetime Purpose is completely independent and is not affiliated with, endorsed by, or speaking on behalf of any franchisor, employer, or financial institution.</li>
+            <li><strong>No warranty; use at your own risk:</strong> No representation or warranty is made as to the accuracy, completeness, or currentness of any information, tax rate, rule, or projection. Use of this site is entirely at your own risk. Lifetime Purpose and its author accept no liability whatsoever for any loss, tax consequence, or outcome resulting from decisions made after using this site.</li>
+          </ul>
+        </div>
+        <div class="ltp-disclaimer-actions">
+          <button type="button" class="ltp-disclaimer-continue" id="ltp-disclaimer-continue">I Understand &amp; Agree — Continue</button>
+        </div>
+      </div>
+    </div>
     <div id="root"></div>
+    <script src="./disclaimer.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

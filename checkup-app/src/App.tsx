@@ -46,6 +46,8 @@ import {
   Section,
   Segmented,
   Status,
+  PRINT_DISCLAIMER,
+  SUMMARY_DISCLAIMER,
   Table,
   Text,
 } from "./ui";
@@ -926,6 +928,7 @@ export default function App() {
     if (report.riskCapacity.answered) {
       lines.push("", "Risk capacity: " + report.riskCapacity.pillars + " of 5 pillars in place" + (report.riskCapacity.mismatch ? " — low capacity alongside high equity exposure or high tolerance" : ""));
     }
+    lines.push("", SUMMARY_DISCLAIMER);
     return lines.join("\n");
   })();
 
@@ -1066,6 +1069,7 @@ export default function App() {
           )}
         </div>
       )}
+      <p className="sheet-disclaimer">{PRINT_DISCLAIMER}</p>
     </div>
   );
 
@@ -1078,6 +1082,7 @@ export default function App() {
           : "Personalized results, after-tax targets, lifetime dollar-cost math, and 4 printable professional question sheets."
       }
       width="wide"
+      printView={"results-" + resultTab}
     >
       {/* Top Action Bar */}
       <Section>
@@ -1357,6 +1362,7 @@ export default function App() {
             )}
           </Section>
           {renderTabNavFooter("overview")}
+          <p className="print-summary-disclaimer">{PRINT_DISCLAIMER}</p>
         </Fragment>
       )}
 
@@ -1395,6 +1401,7 @@ export default function App() {
           <div className="print-only">
             {report.sheets.map((s: MeetingSheet) => renderMeetingSheet(s))}
           </div>
+          <p className="print-summary-disclaimer">{PRINT_DISCLAIMER}</p>
         </Section>
       )}
       {resultTab === "sheets" && renderTabNavFooter("sheets")}
@@ -1677,6 +1684,7 @@ export default function App() {
             </Fragment>
           )}
         </Section>
+        <p className="print-summary-disclaimer">{PRINT_DISCLAIMER}</p>
         </Fragment>
       )}
 
