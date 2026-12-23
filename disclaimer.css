@@ -48,6 +48,17 @@ html.ltp-disclaimer-acked .ltp-disclaimer {
   margin: 0 0 18px;
 }
 
+.ltp-disclaimer-lead {
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+.ltp-disclaimer-panel .ltp-disclaimer-lead strong {
+  font-weight: 700;
+}
+
 .ltp-disclaimer-panel ul {
   list-style: none;
   margin: 0;
@@ -116,6 +127,18 @@ html.ltp-disclaimer-acked .ltp-disclaimer {
   opacity: 0.78;
 }
 
+.site-disclaimer p {
+  margin: 0;
+}
+
+.site-disclaimer-lead {
+  margin: 0 0 8px;
+}
+
+.site-disclaimer strong {
+  font-weight: 700;
+}
+
 .print-running-disclaimer {
   display: none;
 }
@@ -135,6 +158,10 @@ html.ltp-disclaimer-acked .ltp-disclaimer {
 
   .ltp-disclaimer-scroll {
     padding: 24px 20px 8px;
+  }
+
+  .ltp-disclaimer-lead {
+    font-size: 15px;
   }
 
   .ltp-disclaimer-panel li {
