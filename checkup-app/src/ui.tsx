@@ -7,6 +7,9 @@ export const PRINT_DISCLAIMER =
 export const SITE_DISCLAIMER =
   "Lifetime Purpose is strictly for general informational, educational, and discussion purposes only. Nothing on this website, in the checkup, in any printout, or in any follow-up email is personalized financial, investment, tax, accounting, insurance, or legal advice. Richard / Lifetime Purpose is not a licensed financial advisor, portfolio manager, investment dealer, CPA, insurance broker, or lawyer, and no advisory, fiduciary, or client relationship is created by using this site. Do not act on any figure or idea here without first consulting your own qualified, licensed Canadian professionals. Lifetime Purpose is independent and is not affiliated with any franchisor, employer, or financial institution. Use of this site is entirely at your own risk.";
 
+export const DISCLAIMER_OPENING =
+  "The following is a gathering of information from one young man from St. Catharines who didn't believe in himself enough to start his own business, so he saved aggressively to be financially secure and chase the dream knowing that even if it failed, he could still pursue it.";
+
 export const SUMMARY_DISCLAIMER =
   "DISCLAIMER: This summary is for general educational and discussion purposes only. It is not personalized financial, investment, tax, accounting, insurance, or legal advice. Do not act on it without review by your own qualified, licensed Canadian professionals. Lifetime Purpose accepts no liability for decisions made after using this material.";
 
@@ -44,7 +47,12 @@ export function Page({
           <span>© 2026 Lifetime Purpose</span>
           <a href="../">Back to Lifetime Purpose</a>
         </div>
-        <p className="site-disclaimer">{SITE_DISCLAIMER}</p>
+        <div className="site-disclaimer">
+          <p className="site-disclaimer-lead">
+            <strong>Don't believe anything I tell you.</strong> {DISCLAIMER_OPENING}
+          </p>
+          <p>{SITE_DISCLAIMER}</p>
+        </div>
       </footer>
       <div className="print-running-disclaimer">{PRINT_DISCLAIMER}</div>
     </div>
