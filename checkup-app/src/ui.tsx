@@ -1,19 +1,30 @@
 import type { CSSProperties, ReactNode } from "react";
 import { theme } from "./theme";
 
+export const PRINT_DISCLAIMER =
+  "For general educational and discussion purposes only. Not professional financial, tax, insurance, or legal advice. Do not act on this printout without review by your own qualified Canadian professionals. Lifetime Purpose accepts no liability for decisions made after using this material.";
+
+export const SITE_DISCLAIMER =
+  "Lifetime Purpose is strictly for general informational, educational, and discussion purposes only. Nothing on this website, in the checkup, in any printout, or in any follow-up email is personalized financial, investment, tax, accounting, insurance, or legal advice. Richard / Lifetime Purpose is not a licensed financial advisor, portfolio manager, investment dealer, CPA, insurance broker, or lawyer, and no advisory, fiduciary, or client relationship is created by using this site. Do not act on any figure or idea here without first consulting your own qualified, licensed Canadian professionals. Lifetime Purpose is independent and is not affiliated with any franchisor, employer, or financial institution. Use of this site is entirely at your own risk.";
+
+export const SUMMARY_DISCLAIMER =
+  "DISCLAIMER: This summary is for general educational and discussion purposes only. It is not personalized financial, investment, tax, accounting, insurance, or legal advice. Do not act on it without review by your own qualified, licensed Canadian professionals. Lifetime Purpose accepts no liability for decisions made after using this material.";
+
 export function Page({
   title,
   summary,
   width = "column",
+  printView,
   children,
 }: {
   title: string;
   summary?: string;
   width?: "column" | "wide";
+  printView?: string;
   children: ReactNode;
 }) {
   return (
-    <div className={"page " + (width === "wide" ? "page-wide" : "page-column")}>
+    <div className={"page " + (width === "wide" ? "page-wide" : "page-column") + (printView ? " print-view-" + printView : "")}>
       <header className="checkup-header no-print">
         <a className="logo" href="../">
           LIFE TIME PURPOSE
@@ -29,9 +40,13 @@ export function Page({
       </div>
       <div className="page-body">{children}</div>
       <footer className="checkup-footer no-print">
-        <span>© 2026 Lifetime Purpose</span>
-        <a href="../">Back to Lifetime Purpose</a>
+        <div className="checkup-footer-row">
+          <span>© 2026 Lifetime Purpose</span>
+          <a href="../">Back to Lifetime Purpose</a>
+        </div>
+        <p className="site-disclaimer">{SITE_DISCLAIMER}</p>
       </footer>
+      <div className="print-running-disclaimer">{PRINT_DISCLAIMER}</div>
     </div>
   );
 }

@@ -163,10 +163,23 @@ textarea.field-input{max-width:100%;min-height:110px}
 .divider{border:0;border-top:1px solid rgba(23,23,20,.12);margin:28px 0}
 
 .checkup-footer{
-  padding:28px 7vw;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;
-  border-top:1px solid rgba(23,23,20,.12);font-size:11px;letter-spacing:.1em;opacity:.55
+  padding:28px 7vw 36px;display:flex;flex-direction:column;gap:12px;
+  border-top:1px solid rgba(23,23,20,.12);font-size:11px;letter-spacing:.1em
+}
+.checkup-footer-row{
+  display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;opacity:.55
 }
 .checkup-footer a{text-decoration:none}
+.site-disclaimer{
+  max-width:72rem;margin:0;font-size:12px;line-height:1.55;letter-spacing:0;
+  text-transform:none;opacity:.72
+}
+.sheet-disclaimer{
+  margin-top:14px;padding-top:8px;border-top:1px solid rgba(23,23,20,.18);
+  font-size:11px;line-height:1.4;color:#171714
+}
+.print-running-disclaimer{display:none}
+.print-summary-disclaimer{display:none}
 
 .chart-box{border:1px solid rgba(23,23,20,.10);padding:12px;margin-top:10px;background:#faf7f2}
 .muted{opacity:.62}
@@ -180,24 +193,43 @@ textarea.field-input{max-width:100%;min-height:110px}
   .back-link{font-size:10px;letter-spacing:.1em}
   .page-hero,.page-body{padding-left:25px;padding-right:25px}
   .metrics,.link-cards{grid-template-columns:1fr}
-  .checkup-footer{padding:24px 25px;flex-direction:column}
+  .checkup-footer{padding:24px 25px 32px}
 }
 
 @media print{
   body{background:#fff;color:#000}
-  .no-print,.checkup-header,.checkup-footer,.quiz-nav,.tab-switcher,.print-hide{display:none !important}
+  .no-print,.checkup-header,.checkup-footer,.quiz-nav,.tab-switcher,.print-hide,.ltp-disclaimer{display:none !important}
   .page-hero,.page-body{padding:0;max-width:none}
   .page-hero{display:none !important}
-  .section h2,.section-caption,.body-text{display:none !important}
-  .sheet{font-size:11.5px;line-height:1.32;break-inside:avoid;page-break-inside:avoid}
+  .print-view-results-sheets .section h2,
+  .print-view-results-sheets .section-caption,
+  .print-view-results-sheets .body-text{display:none !important}
+  .sheet{font-size:11px;line-height:1.28}
   .sheet h3{font-size:18px;margin-bottom:4px}
-  .plain-list li,.numbered-list li{margin:3px 0}
+  .plain-list li,.numbered-list li{margin:2px 0}
   .callout{padding:8px 10px;margin:6px 0}
   .segmented,.nav-footer{display:none !important}
   .print-sheets{display:none !important}
   .print-only{display:block !important}
   .sheet{break-after:page;page-break-after:always;border:0;padding:0;background:#fff}
   .print-only .sheet:last-child,.sheet:last-child{break-after:auto !important;page-break-after:auto !important}
+  .sheet-disclaimer{display:block !important;font-size:9px;line-height:1.3;margin-top:10px}
+  .print-summary-disclaimer{
+    display:block !important;margin-top:16px;padding-top:8px;
+    border-top:1px solid #000;font-size:9px;line-height:1.3
+  }
+  .print-running-disclaimer{display:none !important}
   a{text-decoration:none;color:#000}
   .cta,.btn-quiet,.nav-move,.tab-btn{display:none !important}
+  @page{
+    margin:12mm 12mm 20mm 12mm;
+    @bottom-center{
+      content:"For general educational and discussion purposes only. Not professional financial, tax, insurance, or legal advice. Do not act on this printout without review by your own qualified Canadian professionals. Lifetime Purpose accepts no liability for decisions made after using this material.";
+      font-family:"DM Sans",sans-serif;
+      font-size:8px;
+      line-height:1.3;
+      color:#000;
+      white-space:normal;
+    }
+  }
 }

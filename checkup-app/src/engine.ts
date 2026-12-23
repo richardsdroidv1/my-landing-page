@@ -989,6 +989,8 @@ export function computeReport(a: Answers): CheckupReport {
       : []),
     ...(getStr(a, "q52") ? ["NOTE FROM RESPONDENT:", getStr(a, "q52"), ""] : []),
     "Generated via Lifetime Purpose (https://lifetimepurpose.ca/)",
+    "",
+    "DISCLAIMER: This summary is for general educational and discussion purposes only. It is not personalized financial, investment, tax, accounting, insurance, or legal advice. Do not act on it without review by your own qualified, licensed Canadian professionals. Lifetime Purpose accepts no liability for decisions made after using this material.",
   ];
   const summaryText = summaryLines.join("\n");
   return {
